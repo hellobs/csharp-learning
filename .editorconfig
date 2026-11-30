@@ -1,0 +1,8 @@
+root = true
+
+[*.cs]
+# 学习用的 demo 命名空间随意，不强制与文件夹名一致
+dotnet_style_namespace_match_folder = false
+
+# 这些 demo 是练习代码，保留 IDE 的命名建议但不当作错误
+dotnet_diagnostic.IDE0130.severity = none
