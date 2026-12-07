@@ -67,7 +67,41 @@ namespace hello
             }
 
         }
-
+        public void deletebyname(string othername)
+        {
+            int res=0;
+            foreach(student_info s in info_students)
+            {
+                if (s.sname!=othername) res++;
+            } 
+            int i=0;
+            student_info[] tmp=new student_info[res];
+            foreach(student_info s in info_students)
+            {
+                if (s.sname != othername)
+                {
+                    tmp[i]=s;
+                    i++;
+                }
+            info_students=tmp;
+            ncount=res;
+            }
+        }         
+        public void sort() //如果按照成绩来排名
+        {
+            for (int i = 0; i < ncount; i++)
+            {
+                for (int j = 0; j < ncount - i - 1;j++)
+                {
+                    if (info_students[j].score < info_students[j + 1].score)
+                    {
+                        student_info s = info_students[j+1];
+                        info_students[j+1]=info_students[j];
+                        info_students[j]=s;
+                    }
+                }
+            }
+        } 
     }
     class Program
     {
@@ -76,6 +110,13 @@ namespace hello
         {
             School sc = new School("1.txt");
             //初始状态
+            sc.Print();
+            Console.WriteLine("当前学生人数:{0}",sc.getlength());
+
+            //排序
+            Console.WriteLine("-----------------");
+            Console.WriteLine("对学生根据成绩排序");
+            sc.sort();
             sc.Print();
             Console.WriteLine("当前学生人数:{0}",sc.getlength());
 
@@ -94,6 +135,27 @@ namespace hello
             s_infos[0] = new student_info("E,男,23,篮球,89");
             s_infos[1] = new student_info("F,女,24,乒乓球,90");
             sc.addstudent(s_infos);
+            sc.Print();
+            Console.WriteLine("当前学生人数:{0}",sc.getlength());
+
+            //删除不存在的学生
+            Console.WriteLine("-----------------");
+            Console.WriteLine("删除名字为Z(不存在)的学生");
+            sc.deletebyname("Z");
+            sc.Print();
+            Console.WriteLine("当前学生人数:{0}",sc.getlength());
+
+            //删除重复的学生
+            Console.WriteLine("-----------------");
+            Console.WriteLine("删除名字为A(重复出现)的学生");
+            sc.deletebyname("A");
+            sc.Print();
+            Console.WriteLine("当前学生人数:{0}",sc.getlength());
+            
+            //删除存在且唯一的学生
+            Console.WriteLine("-----------------");
+            Console.WriteLine("删除名字为B存在且唯一的学生");
+            sc.deletebyname("B");
             sc.Print();
             Console.WriteLine("当前学生人数:{0}",sc.getlength());
         }
