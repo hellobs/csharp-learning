@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Net.NetworkInformation;
 namespace hello
 {
     class Animal
@@ -28,6 +29,18 @@ namespace hello
         public void idle() {Console.WriteLine("idle.");}
         public Cat(string sn,int ag):base(sn,ag){}
     }
+    static class Mymath{  //静态类的定义
+        public static double pi=3.14;
+        public static int Max(int a,int b)
+        {
+            if (a>b) return a;else return b;
+        }
+        public static double Max(double a,double b)
+        {
+            return (a>b)?a:b;
+        }
+    }
+
     class Program
     {
         static void Main(string[] args)
@@ -36,6 +49,11 @@ namespace hello
             ani.Sound();
             Dog d = new Dog("b",16,15f);
             d.Sound();
+            Cat c = new Cat("c",15);
+            c.Sound();
+            Console.WriteLine("调用静态类Mymath");
+            Console.WriteLine(Mymath.Max(12,23).ToString());
+            Console.WriteLine(Mymath.Max(24.5f,10.3f).ToString());
         }
     }
 }
