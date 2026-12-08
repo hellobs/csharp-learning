@@ -41,8 +41,33 @@
       }
     },
     {
+      "label": "publish demo13 (win-x64)",
+      "detail": "发布成 Windows 可直接运行的文件夹（自包含，含运行时）。拷到 Windows 后双击 demo13.exe，或 dotnet demo13.dll",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "publish",
+        "${workspaceFolder}/demo13/demo13.csproj",
+        "-c",
+        "Release",
+        "-r",
+        "win-x64",
+        "--self-contained",
+        "true",
+        "-o",
+        "${workspaceFolder}/publish/demo13-win-x64",
+        "--nologo"
+      ],
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "always",
+        "clear": true,
+        "panel": "shared"
+      }
+    },
+    {
       "label": "run demo",
-      "detail": "选择要运行的 demo，编译错误同样会汇总到「问题」面板",
+      "detail": "选择要运行的 demo，编译错误同样会汇总到「问题」面板（demo13 是 WinForms，只能在 Windows 上运行）",
       "type": "process",
       "command": "dotnet",
       "args": [
@@ -63,7 +88,19 @@
       "id": "demo",
       "type": "pickString",
       "description": "选择要运行的 demo",
-      "options": ["demo1", "demo2", "demo3", "demo4", "demo5"]
+      "options": [
+        "demo1",
+        "demo2",
+        "demo3",
+        "demo4",
+        "demo5",
+        "demo6",
+        "demo7",
+        "demo8",
+        "demo9",
+        "demo10",
+        "demo13"
+      ]
     }
   ]
 }

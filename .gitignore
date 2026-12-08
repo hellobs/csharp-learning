@@ -4,6 +4,7 @@
 [Ll]og/
 [Ll]ogs/
 artifacts/
+publish/
 
 # .NET / Visual Studio
 .vs/
