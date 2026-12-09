@@ -9,7 +9,7 @@ namespace demo16
     {
         private Image[] frames = new Image[17];
         private int index;
-
+        string strFolder= Application.StartupPath;
         public Form1()
         {
             InitializeComponent();
@@ -24,6 +24,28 @@ namespace demo16
         {
             index = (index + 1) % frames.Length;
             pictureBox1.Image = frames[index];
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            timer1.Enabled = !timer1.Enabled;
+            btnPlay.Text = (timer1.Enabled==true)?"||":"▶";
+        }
+
+        private void btnBrowser_Click(object sender, EventArgs e)
+        {
+            FolderBrowserDialog fbd = new FolderBrowserDialog();
+            if (fbd.ShowDialog() == DialogResult.OK)
+            {
+                strFolder = fbd.SelectedPath;
+                txtPath.Text = strFolder;
+                timer1.Enabled = true;
+            }
         }
     }
 }
