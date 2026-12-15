@@ -24,9 +24,14 @@ namespace demo17
             InitializeComponent();
             sname= sname1;
             sex=sex1;
-            hobby = sname1;
+            hobby = hobby1;
             age=age1;
             grade=grade1;
+            txtName.Text = sname;
+            comboSex.Text = sex;
+            txtAge.Text = age.ToString();
+            txtHobby.Text = hobby;
+            txtGrade.Text = grade.ToString();
         }
         private void btnSubmit_Click(object sender, EventArgs e)
         {

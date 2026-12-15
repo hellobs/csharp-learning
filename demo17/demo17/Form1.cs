@@ -51,6 +51,7 @@ namespace demo17
             {
                 //将新窗口学生的信息加入到表格，并写入文本文件
                 dgvStudents.Rows.Add(f2.sname, f2.sex, f2.age.ToString(), f2.hobby, f2.grade.ToString());
+                dgv2txt();
             }
         }
 
@@ -63,13 +64,25 @@ namespace demo17
         private void btnModify_Click(object sender, EventArgs e)
         {
             int i = dgvStudents.CurrentCell.RowIndex;
-            /*frmAdd f3 = new frmAdd(dgvStudents.Rows[i].Cells[0].Value.ToString(),
+            frmAdd f3 = new frmAdd(dgvStudents.Rows[i].Cells[0].Value.ToString(),
                 dgvStudents.Rows[i].Cells[1].Value.ToString(),
-                dgvStudents.Rows[i].Cells[2].Value.ToString(),
-                int.Parse(dgvStudents.Rows[i].Cells[3].Value),
-                double.Parse(dgvStudents.Rows[i].Cells[4].Value)
-                );
-            */
+                dgvStudents.Rows[i].Cells[3].Value.ToString(),
+                int.Parse(dgvStudents.Rows[i].Cells[2].Value.ToString()),
+                double.Parse(dgvStudents.Rows[i].Cells[4].Value.ToString()));
+            if (f3.ShowDialog() == DialogResult.OK)
+            {
+                dgvStudents.Rows[i].Cells[0].Value = f3.sname;
+                dgvStudents.Rows[i].Cells[1].Value = f3.sex;
+                dgvStudents.Rows[i].Cells[2].Value = f3.age.ToString();
+                dgvStudents.Rows[i].Cells[3].Value = f3.hobby;
+                dgvStudents.Rows[i].Cells[4].Value = f3.grade.ToString();
+                dgv2txt();
+            }
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            dgvStudents.Rows.Clear();
         }
     }
 }

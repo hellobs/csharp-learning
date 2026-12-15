@@ -139,6 +139,7 @@
             btnClear.TabIndex = 5;
             btnClear.Text = "清除";
             btnClear.UseVisualStyleBackColor = true;
+            btnClear.Click += btnClear_Click;
             // 
             // btnSave
             // 
